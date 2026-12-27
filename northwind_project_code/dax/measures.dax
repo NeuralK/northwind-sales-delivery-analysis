@@ -1,0 +1,12 @@
+Net Revenue = SUM(vw_sales_analysis[net_revenue])
+Gross Revenue = SUM(vw_sales_analysis[gross_revenue])
+Discount Amount = SUM(vw_sales_analysis[discount_amount])
+Orders Count = DISTINCTCOUNT(vw_sales_analysis[order_id])
+AOV = DIVIDE([Net Revenue], [Orders Count])
+Discount % = DIVIDE([Discount Amount], [Gross Revenue])
+Late Orders = CALCULATE(DISTINCTCOUNT(vw_sales_analysis[order_id]), vw_sales_analysis[delivery_status] = "Late")
+Avg Delay = CALCULATE(AVERAGE(vw_sales_analysis[delay_days]), vw_sales_analysis[delivery_status] = "Late")
+On Time % =
+VAR ShippedOrders = CALCULATE(DISTINCTCOUNT(vw_sales_analysis[order_id]), vw_sales_analysis[delivery_status] <> "Pending")
+VAR OnTimeOrders = CALCULATE(DISTINCTCOUNT(vw_sales_analysis[order_id]), vw_sales_analysis[delivery_status] = "On Time")
+RETURN DIVIDE(OnTimeOrders, ShippedOrders)
